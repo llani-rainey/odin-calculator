@@ -1,0 +1,192 @@
+/* style.css
+   PURPOSE: simple, responsive calculator layout (centered on page) using CSS Grid + Flexbox.
+   HOW TO READ CSS:
+   - selector { property: value; }  -> selector chooses elements, properties style them.
+   - .class targets class="class"
+   - #id targets id="id"
+   - :hover / :active are “states” (pseudo-classes) for interaction.
+*/
+
+/* 1) GLOBAL DEFAULTS
+   * matches every element on the page.
+*/
+* {
+    /* border-box means: width/height include padding + border.
+     Prevents “my element is bigger than I set” surprises. */
+    box-sizing: border-box;
+
+    /* Set a sane default font everywhere. system-ui uses the OS default UI font. */
+    font-family: system-ui, Arial, sans-serif;
+}
+
+/* 2) PAGE LAYOUT (CENTER THE CALCULATOR)
+   body is the whole page.
+*/
+body {
+    /* Remove default browser margin (otherwise you get a white border). */
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    /* horizontal center */
+    align-items: center;
+    /* vertical center */
+    min-height: 100vh;
+    margin: 0;
+
+    /* Dark page background. */
+    background: #0f172a;
+}
+
+/* 3) CALCULATOR CONTAINER (THE “CARD”) */
+.calc {
+    /* Responsive width:
+     - 360px on normal screens
+     - otherwise 92% of viewport width on small screens (vw = viewport width) */
+    width: min(360px, 92vw);
+
+    /* Card background color. */
+    background: #111827;
+
+    /* Inner spacing so contents aren't glued to edges. */
+    padding: 16px;
+
+    /* Rounded corners. */
+    border-radius: 16px;
+}
+
+/* 4) DISPLAY (THE SCREEN)
+   This is the area that shows the current value or message.
+*/
+.display {
+    /* Fixed height so the UI doesn’t jump. */
+    height: 72px;
+
+    /* Dark screen background + light text. */
+    background: #0b1220;
+    color: #e5e7eb;
+
+    /* Rounded corners and inner padding. */
+    border-radius: 12px;
+    padding: 12px;
+
+    /* Responsive font size with clamp(min, preferred, max):
+     - min 16px (never smaller than this)
+     - preferred 6vw (scales with viewport width)
+     - max 34px (never bigger than this) */
+    font-size: clamp(16px, 6vw, 34px);
+
+    /* Flexbox inside display so we can align text like a real calculator. */
+    display: flex;
+
+    /* Vertically center the text within the display height. */
+    align-items: center;
+
+    /* Right-align the text (numbers usually align to the right). */
+    justify-content: flex-end;
+
+    /* Prevent wrapping to multiple lines. */
+    white-space: nowrap;
+
+    /* If the text is too long, hide overflow so it doesn’t break the layout.
+     (Optional alternative: add text-overflow: ellipsis; to show "..." ) */
+    overflow: hidden;
+
+    /* Optional: show ... when text is cut off (uncomment if you want)
+  text-overflow: ellipsis;
+  */
+}
+
+/* 5) KEYPAD LAYOUT (GRID OF BUTTONS)
+   Uses CSS grid to create 4 columns like a typical calculator.
+*/
+.keys {
+    /* Space between display and keypad. */
+    margin-top: 12px;
+
+    /* Grid layout for buttons. */
+    display: grid;
+
+    /* 4 equal columns (1fr means “one fraction of the available space”). */
+    grid-template-columns: repeat(4, 1fr);
+
+    /* Gap between buttons. */
+    gap: 10px;
+}
+
+/* 6) BUTTON BASE STYLE
+   All buttons share these default styles via class="key".
+*/
+.key {
+    /* Fixed height keeps keypad uniform. */
+    height: 56px;
+
+    /* Remove default button border. */
+    border: 0;
+
+    /* Rounded corners for modern look. */
+    border-radius: 12px;
+
+    /* Default button background + text color. */
+    background: #1f2937;
+    color: #e5e7eb;
+
+    /* Button text size. */
+    font-size: 20px;
+
+    /* Makes cursor show a hand, indicating it’s clickable. */
+    cursor: pointer;
+}
+
+/* 7) BUTTON INTERACTION STATES
+   :hover applies when mouse is over the button.
+   :active applies while clicking (mouse down).
+*/
+.key:hover {
+    /* Slightly brighten the button on hover. */
+    filter: brightness(1.12);
+}
+
+.key:active {
+    /* Slight “pressed” effect. */
+    transform: translateY(1px);
+}
+
+/* 8) VARIANT BUTTON STYLES
+   These classes override base button background for meaning/contrast.
+*/
+.op {
+    /* Operator buttons ( + - × ÷ ) */
+    background: #334155;
+}
+
+.eq {
+    /* Equals button stands out. */
+    background: #2563eb;
+}
+
+/* 9) GRID SPANNING BUTTONS
+   Span two columns for wider keys (Clear and 0).
+*/
+.key-wide {
+    grid-column: span 2;
+}
+
+/* 10) OPTIONAL TITLE ABOVE DISPLAY */
+.calc-title {
+    /* margin: top right bottom left
+     Here: no top margin, 10px bottom margin for spacing */
+    margin: 0 0 10px;
+
+    /* Center the heading text. */
+    text-align: center;
+
+    /* Match the calculator’s light text color. */
+    color: #e5e7eb;
+
+    /* Smaller than display text, bigger than buttons if desired. */
+    font-size: 18px;
+
+    /* Slightly bolder. */
+    font-weight: 600;
+}
